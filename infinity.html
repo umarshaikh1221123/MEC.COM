@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>LinguaVerse Infinity — AI Language Mastery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Nunito:wght@300;400;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#03040A;--bg2:#060810;--bg3:#080C18;
+  --card:#0C1120;--card2:#101828;--card3:#141e30;
+  --border:rgba(100,180,255,0.1);--border2:rgba(100,180,255,0.22);--border3:rgba(159,122,234,0.3);
+  --a1:#4FC3F7;--a2:#9C64F8;--a3:#F59E0B;--a4:#34D399;--a5:#F87171;
+  --a6:#E879F9;--a7:#38BDF8;--a8:#FB923C;
+  --t1:#F0F4FF;--t2:#8896B0;--t3:#BBC6D8;--t4:#5A6A84;
+  --glow1:0 0 30px rgba(79,195,247,.2);--glow2:0 0 30px rgba(156,100,248,.25);
+  --glow3:0 0 20px rgba(52,211,153,.2);
+  --shadow:0 20px 60px rgba(0,0,0,.5);
+  --r1:20px;--r2:14px;--r3:10px;--r4:6px;
+  --fh:'Orbitron',monospace;--fb:'Nunito',sans-serif;--fg:'Space Grotesk',sans-serif;
+}
+html,body{height:100%;overflow:hidden;background:var(--bg);touch-action:manipulation;}
+#app{
+  height:100%;max-width:430px;margin:0 auto;
+  background:var(--bg);display:flex;flex-direction:column;
+  font-family:var(--fb);color:var(--t1);
+  position:relative;overflow:hidden;
+}
+.bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;max-width:430px;margin:0 auto;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.08;}
+.orb1{width:380px;height:380px;background:radial-gradient(circle,#4FC3F7,transparent 70%);top:-100px;right:-80px;animation:drift1 14s ease-in-out infinite;}
+.orb2{width:320px;height:320px;background:radial-gradient(circle,#9C64F8,transparent 70%);bottom:-50px;left:-80px;animation:drift2 11s ease-in-out infinite;}
+.orb3{width:200px;height:200px;background:radial-gradient(circle,#F59E0B,transparent 70%);top:45%;right:-30px;animation:drift3 16s ease-in-out infinite;}
+.orb4{width:160px;height:160px;background:radial-gradient(circle,#34D399,transparent 70%);top:30%;left:-40px;animation:drift4 13s ease-in-out infinite;}
+@keyframes drift1{0%,100%{transform:translate(0,0);}50%{transform:translate(-40px,40px);}}
+@keyframes drift2{0%,100%{transform:translate(0,0);}50%{transform:translate(50px,-30px);}}
+@keyframes drift3{0%,100%{transform:translate(0,0);}50%{transform:translate(-30px,50px);}}
+@keyframes drift4{0%,100%{transform:translate(0,0);}50%{transform:translate(30px,-25px);}}
+.grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;max-width:430px;margin:0 auto;
+  background-image:linear-gradient(rgba(79,195,247,.02)1px,transparent 1px),linear-gradient(90deg,rgba(79,195,247,.02)1px,transparent 1px);
+  background-size:40px 40px;
+}
+.scanline{
+  position:fixed;inset:0;z-index:0;pointer-events:none;max-width:430px;margin:0 auto;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03)2px,rgba(0,0,0,.03)4px);
+}
+.screen{position:absolute;inset:0;z-index:10;display:none;flex-direction:column;overflow:hidden;}
+.screen.active{display:flex;}
+.scroll-area{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.scroll-area::-webkit-scrollbar{display:none;}
+.page-pad{padding:16px 16px 100px;}
+
+/* SPLASH */
+#splash{background:var(--bg);align-items:center;justify-content:center;text-align:center;gap:24px;padding:24px 20px;overflow-y:auto;}
+.splash-logo-wrap{position:relative;display:flex;align-items:center;justify-content:center;width:130px;height:130px;}
+.splash-logo{width:110px;height:110px;border-radius:50%;background:linear-gradient(135deg,var(--card),var(--card2));display:flex;align-items:center;justify-content:center;font-size:54px;position:relative;z-index:2;animation:logoPulse 3s ease-in-out infinite;}
+.splash-logo::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--a1),var(--a2),var(--a3),var(--a4),var(--a1));z-index:-1;animation:spin 4s linear infinite;}
+.ring-orbit{position:absolute;border-radius:50%;border:1px solid;animation:spin 8s linear infinite;}
+.ring-orbit:nth-child(1){width:130px;height:130px;border-color:rgba(79,195,247,.2);}
+.ring-orbit:nth-child(2){width:150px;height:150px;border-color:rgba(156,100,248,.12);animation-direction:reverse;animation-duration:12s;}
+@keyframes logoPulse{0%,100%{box-shadow:0 0 40px rgba(79,195,247,.3);}50%{box-shadow:0 0 80px rgba(79,195,247,.6),0 0 120px rgba(156,100,248,.3);}}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.splash-title{font-family:var(--fh);font-size:32px;font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,#4FC3F7,#9C64F8,#F59E0B);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.15;}
+.splash-infinity{font-size:20px;letter-spacing:6px;color:var(--a2);font-family:var(--fh);margin-top:-4px;}
+.splash-sub{font-size:11px;letter-spacing:3px;color:var(--t4);margin-top:4px;font-family:var(--fg);}
+.splash-desc{font-size:13px;color:var(--t2);line-height:1.6;max-width:300px;letter-spacing:.3px;}
+.lang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:380px;}
+.lang-btn{background:var(--card);border:1px solid var(--border);border-radius:var(--r1);padding:16px 8px;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);display:flex;flex-direction:column;align-items:center;gap:7px;animation:fadeUp .5s ease both;position:relative;overflow:hidden;}
+.lang-btn::before{content:'';position:absolute;inset:0;border-radius:var(--r1);background:linear-gradient(135deg,rgba(255,255,255,0),rgba(255,255,255,.03));opacity:0;transition:opacity .3s;}
+.lang-btn:hover::before,.lang-btn:active::before{opacity:1;}
+.lang-btn:hover,.lang-btn:active{transform:translateY(-6px) scale(1.02);}
+.lang-flag{font-size:30px;}
+.lang-native{font-size:13px;font-weight:800;}
+.lang-name{font-size:9px;letter-spacing:1.5px;color:var(--t4);font-family:var(--fg);}
+.splash-footer{font-size:9px;letter-spacing:2px;color:var(--t4);display:flex;align-items:center;gap:8px;}
+.splash-footer::before,.splash-footer::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* HEADER */
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:rgba(6,8,16,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);flex-shrink:0;z-index:20;}
+.h-logo{font-family:var(--fh);font-size:13px;letter-spacing:2px;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.h-stats{display:flex;align-items:center;gap:6px;}
+.h-stat{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 9px;font-family:var(--fg);transition:all .2s;}
+.h-stat:hover{border-color:var(--border2);}
+.h-lang-btn{font-size:18px;cursor:pointer;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 10px;transition:all .2s;font-size:13px;color:var(--t1);}
+.h-lang-btn:hover{border-color:var(--a1);color:var(--a1);}
+.xp-track{height:3px;background:var(--card2);flex-shrink:0;position:relative;overflow:hidden;}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .8s cubic-bezier(.4,0,.2,1);position:relative;}
+.xp-fill::after{content:'';position:absolute;right:0;top:-2px;width:7px;height:7px;border-radius:50%;background:var(--a2);box-shadow:0 0 10px var(--a2);}
+.xp-glow{position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.3),transparent);animation:xpShimmer 2s linear infinite;}
+@keyframes xpShimmer{0%{left:-100%;}100%{left:200%;}}
+
+/* BOTTOM NAV */
+.bottom-nav{display:flex;justify-content:space-around;padding:6px 0 max(10px,env(safe-area-inset-bottom));background:rgba(6,8,16,.97);backdrop-filter:blur(24px);border-top:1px solid var(--border);flex-shrink:0;z-index:20;}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:5px 12px;border-radius:12px;transition:all .2s;border:none;background:none;color:var(--t4);font-family:var(--fg);font-size:9px;letter-spacing:.8px;font-weight:600;position:relative;}
+.nav-item.active{color:var(--a1);}
+.nav-icon{font-size:20px;transition:transform .25s cubic-bezier(.34,1.56,.64,1);}
+.nav-item.active .nav-icon{filter:drop-shadow(0 0 8px var(--a1));transform:scale(1.1);}
+.nav-item:active .nav-icon{transform:scale(.88);}
+.nav-dot{position:absolute;top:4px;right:10px;width:6px;height:6px;border-radius:50%;background:var(--a5);animation:pulse 2s ease-in-out infinite;display:none;}
+.nav-item.has-notif .nav-dot{display:block;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.7;transform:scale(1.3);}}
+
+/* TAB PANES */
+.tab-pane{position:absolute;inset:0;overflow:hidden;}
+.tab-pane:not(.active-tab){display:none;}
+.tab-pane.active-tab{display:block;}
+
+/* SECTION HEAD */
+.section-head{font-family:var(--fh);font-size:9px;letter-spacing:2.5px;color:var(--t4);margin-bottom:12px;display:flex;align-items:center;gap:8px;}
+.section-head::before{content:'';width:18px;height:2px;background:linear-gradient(90deg,var(--a1),transparent);}
+
+/* STREAK CARD */
+.streak-card{background:linear-gradient(135deg,rgba(156,100,248,.15),rgba(79,195,247,.08));border:1px solid rgba(156,100,248,.25);border-radius:var(--r1);padding:18px;display:flex;align-items:center;gap:16px;margin-bottom:16px;position:relative;overflow:hidden;}
+.streak-card::after{content:'';position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:radial-gradient(circle,rgba(245,158,11,.12),transparent);border-radius:50%;}
+.streak-fire{font-size:46px;line-height:1;filter:drop-shadow(0 0 15px #F59E0B);}
+.streak-info h3{font-size:18px;font-weight:900;background:linear-gradient(90deg,#F59E0B,#FB923C);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.streak-info p{font-size:11px;color:var(--t4);letter-spacing:1px;margin-top:2px;font-family:var(--fg);}
+.stat-chips{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.chip{background:rgba(79,195,247,.1);border:1px solid rgba(79,195,247,.18);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:700;color:var(--a1);font-family:var(--fg);}
+
+/* DAILY REWARD */
+.daily-reward{background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(248,146,60,.06));border:1px solid rgba(245,158,11,.22);border-radius:var(--r1);padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.daily-reward:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,158,11,.15);}
+.dr-icon{font-size:40px;filter:drop-shadow(0 0 10px #F59E0B);animation:float 3s ease-in-out infinite;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-5px);}}
+.dr-label{font-size:9px;letter-spacing:2px;color:var(--t4);font-family:var(--fh);}
+.dr-title{font-size:15px;font-weight:800;margin-top:2px;}
+.dr-tag{font-size:10px;color:var(--a3);font-weight:700;font-family:var(--fg);}
+.dr-claim{margin-left:auto;background:linear-gradient(135deg,var(--a3),var(--a8));border:none;border-radius:var(--r3);padding:8px 14px;color:#000;font-family:var(--fb);font-size:12px;font-weight:900;cursor:pointer;transition:all .25s;flex-shrink:0;}
+.dr-claim:hover{transform:scale(1.05);box-shadow:0 0 20px rgba(245,158,11,.4);}
+
+/* WORD OF DAY */
+.word-of-day{background:var(--card);border:1px solid var(--border);border-radius:var(--r1);padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:16px;cursor:pointer;transition:all .25s;}
+.word-of-day:hover{border-color:var(--border2);}
+.wod-emoji{font-size:50px;flex-shrink:0;animation:float 4s ease-in-out infinite .5s;}
+.wod-label{font-size:9px;letter-spacing:2px;color:var(--t4);font-family:var(--fh);}
+.wod-word{font-size:26px;font-weight:900;line-height:1.1;margin-top:2px;}
+.wod-phone{color:var(--a1);font-size:12px;letter-spacing:2px;margin-top:3px;font-family:var(--fg);}
+.wod-trans{color:var(--t3);font-size:13px;margin-top:2px;}
+
+/* LESSONS GRID */
+.lessons-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;}
+.lesson-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r1);padding:16px;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
+.lesson-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0;}
+.lc-speak::before{background:linear-gradient(90deg,var(--a1),var(--a2));}
+.lc-vocab::before{background:linear-gradient(90deg,var(--a3),var(--a8));}
+.lc-grammar::before{background:linear-gradient(90deg,var(--a4),var(--a1));}
+.lc-convo::before{background:linear-gradient(90deg,var(--a5),var(--a6));}
+.lesson-card:hover,.lesson-card:active{transform:translateY(-4px);border-color:var(--border2);box-shadow:var(--shadow);}
+.lc-icon{font-size:28px;display:block;margin-bottom:8px;}
+.lc-name{font-size:14px;font-weight:800;}
+.lc-sub{font-size:10px;color:var(--t4);margin-top:2px;font-family:var(--fg);}
+.lc-bar{margin-top:10px;height:3px;background:var(--card2);border-radius:2px;overflow:hidden;}
+.lc-fill{height:100%;border-radius:2px;transition:width .8s;}
+.lc-pct{font-size:10px;color:var(--t4);margin-top:4px;font-family:var(--fg);}
+
+/* LEVEL MAP */
+.level-map{margin-bottom:16px;}
+.lm-scroll{display:flex;gap:10px;padding:4px 0 10px;overflow-x:auto;scrollbar-width:none;}
+.lm-scroll::-webkit-scrollbar{display:none;}
+.lm-node{flex-shrink:0;width:72px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;}
+.lm-circle{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;position:relative;transition:all .3s;border:2px solid transparent;}
+.lm-node.done .lm-circle{background:linear-gradient(135deg,var(--a4),var(--a1));border-color:transparent;box-shadow:0 0 16px rgba(52,211,153,.3);}
+.lm-node.current .lm-circle{background:linear-gradient(135deg,var(--a1),var(--a2));border-color:transparent;box-shadow:0 0 20px rgba(79,195,247,.4);animation:currentPulse 2s ease-in-out infinite;}
+.lm-node.locked .lm-circle{background:var(--card2);border-color:var(--border);}
+@keyframes currentPulse{0%,100%{box-shadow:0 0 20px rgba(79,195,247,.4);}50%{box-shadow:0 0 35px rgba(79,195,247,.7);}}
+.lm-label{font-size:9px;color:var(--t4);font-family:var(--fh);letter-spacing:.5px;text-align:center;}
+
+/* WORLD GRID */
+.world-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;}
+.world-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:14px 8px;text-align:center;cursor:pointer;transition:all .25s;position:relative;}
+.world-card.locked{opacity:.4;cursor:default;}
+.world-card:not(.locked):hover{transform:translateY(-4px);border-color:var(--border2);box-shadow:var(--shadow);}
+.wc-icon{font-size:28px;display:block;margin-bottom:6px;}
+.wc-name{font-family:var(--fh);font-size:8px;letter-spacing:1px;color:var(--t3);}
+.wc-lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:18px;pointer-events:none;}
+
+/* SPEAK TAB */
+.speak-wrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:18px 16px 100px;}
+.speak-header{width:100%;display:flex;align-items:center;justify-content:space-between;}
+.level-badge{background:linear-gradient(135deg,var(--a2),var(--a6));border-radius:20px;padding:5px 12px;font-size:10px;font-weight:800;font-family:var(--fh);letter-spacing:1px;box-shadow:0 0 16px rgba(156,100,248,.3);}
+.word-nav{display:flex;align-items:center;gap:8px;}
+.word-counter{font-size:11px;color:var(--t2);font-weight:700;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:4px 12px;font-family:var(--fg);}
+.word-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:32px 24px;text-align:center;width:100%;position:relative;overflow:hidden;transition:all .4s;}
+.word-card::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -10%,rgba(79,195,247,.06),transparent 70%);pointer-events:none;}
+.wc-emoji{font-size:66px;display:block;margin-bottom:14px;animation:float 4s ease-in-out infinite;}
+.wc-word{font-size:44px;font-weight:900;line-height:1.1;letter-spacing:-.5px;}
+.wc-phone{color:var(--a1);font-size:15px;letter-spacing:2px;margin:10px 0;font-family:var(--fg);}
+.wc-trans{color:var(--t2);font-size:13px;letter-spacing:.5px;}
+.wc-level-tag{position:absolute;top:12px;right:14px;background:rgba(79,195,247,.1);border:1px solid rgba(79,195,247,.2);border-radius:12px;padding:3px 8px;font-size:9px;font-family:var(--fh);letter-spacing:1px;color:var(--a1);}
+
+/* WAVEFORM */
+.wave-container{display:flex;align-items:center;justify-content:center;gap:4px;height:50px;width:100%;}
+.wave-bar{width:4px;background:var(--a1);border-radius:4px;animation:waveDance .8s ease-in-out infinite;transform-origin:bottom;}
+@keyframes waveDance{0%,100%{height:4px;opacity:.3;}50%{height:36px;opacity:1;}}
+
+/* MIC */
+.mic-stage{position:relative;display:flex;align-items:center;justify-content:center;}
+.mic-ring{position:absolute;border-radius:50%;border:2px solid rgba(79,195,247,.25);animation:ringExpand 2.5s ease-in-out infinite;}
+.mic-ring.r1{width:110px;height:110px;}
+.mic-ring.r2{width:130px;height:130px;animation-delay:.4s;border-color:rgba(79,195,247,.15);}
+.mic-ring.r3{width:150px;height:150px;animation-delay:.8s;border-color:rgba(79,195,247,.08);}
+@keyframes ringExpand{0%{transform:scale(1);opacity:.8;}100%{transform:scale(1.25);opacity:0;}}
+.mic-btn{width:88px;height:88px;border-radius:50%;border:none;cursor:pointer;font-size:34px;display:flex;align-items:center;justify-content:center;transition:all .3s cubic-bezier(.34,1.56,.64,1);z-index:2;position:relative;}
+.mic-btn.idle{background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 30px rgba(79,195,247,.4),0 0 60px rgba(79,195,247,.15);}
+.mic-btn.listening{background:linear-gradient(135deg,#F87171,#FB923C);box-shadow:0 0 40px rgba(248,113,113,.5);animation:micPulse 1s ease-in-out infinite;}
+.mic-btn.processing{background:linear-gradient(135deg,var(--a3),var(--a4));animation:micSpin 1s linear infinite;}
+@keyframes micPulse{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+@keyframes micSpin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+.mic-hint{font-size:10px;letter-spacing:2px;color:var(--t4);font-weight:700;font-family:var(--fh);}
+
+/* ACCURACY RING */
+.acc-ring-wrap{position:relative;width:100px;height:100px;display:flex;align-items:center;justify-content:center;}
+.acc-ring-svg{position:absolute;top:0;left:0;transform:rotate(-90deg);}
+.acc-ring-bg{fill:none;stroke:var(--card2);stroke-width:6;}
+.acc-ring-fill{fill:none;stroke-width:6;stroke-linecap:round;transition:stroke-dasharray 1.2s cubic-bezier(.4,0,.2,1);}
+.acc-center{text-align:center;}
+.acc-num{font-family:var(--fh);font-size:24px;font-weight:900;line-height:1;}
+.acc-lbl{font-size:8px;letter-spacing:1.5px;color:var(--t4);font-family:var(--fg);}
+
+/* SCORE CARD */
+.score-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r1);padding:20px;width:100%;animation:slideUp .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.score-row{display:flex;align-items:center;gap:16px;}
+.score-info{flex:1;}
+.score-big{font-family:var(--fh);font-size:52px;font-weight:900;line-height:1;}
+.score-label{font-size:9px;letter-spacing:2px;color:var(--t4);font-family:var(--fg);}
+.score-bar-wrap{margin:12px 0;height:8px;background:var(--card2);border-radius:4px;overflow:hidden;}
+.score-bar{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+.score-msg{font-size:13px;font-weight:700;margin-top:6px;}
+.score-detail{display:flex;gap:8px;margin-top:10px;}
+.sd-item{flex:1;background:var(--card2);border-radius:var(--r3);padding:8px;text-align:center;}
+.sd-val{font-size:14px;font-weight:800;}
+.sd-lbl{font-size:8px;color:var(--t4);letter-spacing:1px;font-family:var(--fg);}
+
+/* BUTTONS */
+.btn{padding:13px 22px;border-radius:var(--r2);border:none;cursor:pointer;font-family:var(--fb);font-size:13px;font-weight:800;letter-spacing:.5px;transition:all .25s cubic-bezier(.34,1.56,.64,1);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.btn-primary{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;box-shadow:0 4px 20px rgba(79,195,247,.25);}
+.btn-primary:hover,.btn-primary:active{transform:translateY(-2px);box-shadow:0 8px 30px rgba(79,195,247,.45);}
+.btn-success{background:linear-gradient(135deg,var(--a4),var(--a1));color:#fff;box-shadow:0 4px 20px rgba(52,211,153,.25);}
+.btn-success:hover{transform:translateY(-2px);}
+.btn-ghost{background:var(--card);border:1px solid var(--border);color:var(--t1);}
+.btn-ghost:hover,.btn-ghost:active{border-color:var(--a1);color:var(--a1);}
+.btn-sm{padding:8px 16px;font-size:12px;border-radius:var(--r3);}
+.btn-row{display:flex;gap:10px;width:100%;justify-content:center;flex-wrap:wrap;}
+
+/* VOCAB / FLASHCARDS */
+.flash-scene{perspective:1200px;width:100%;cursor:pointer;margin-bottom:14px;}
+.flash-card-3d{position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);min-height:190px;}
+.flash-card-3d.flipped{transform:rotateY(180deg);}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:36px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;}
+.flash-face.back{transform:rotateY(180deg);background:linear-gradient(135deg,rgba(156,100,248,.12),rgba(79,195,247,.06));border-color:rgba(156,100,248,.25);}
+.flash-emoji{font-size:50px;}
+.flash-word{font-size:42px;font-weight:900;}
+.flash-phone{color:var(--a1);font-size:14px;letter-spacing:2px;font-family:var(--fg);}
+.flash-answer{font-size:28px;font-weight:800;color:var(--a2);}
+.flash-tip{position:absolute;bottom:10px;font-size:8px;letter-spacing:2px;color:var(--t4);font-family:var(--fh);}
+
+.vocab-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+.vocab-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:13px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s;}
+.vocab-item:hover,.vocab-item:active{border-color:var(--border2);transform:translateX(5px);}
+.vi-emoji{font-size:26px;}
+.vi-info{flex:1;}
+.vi-word{font-size:16px;font-weight:800;}
+.vi-phone{font-size:10px;color:var(--a1);letter-spacing:1.5px;font-family:var(--fg);}
+.vi-trans{color:var(--t2);font-size:12px;margin-top:2px;}
+.vi-speak{background:rgba(79,195,247,.1);border:1px solid rgba(79,195,247,.2);border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer;transition:all .2s;flex-shrink:0;}
+.vi-speak:hover{background:rgba(79,195,247,.2);transform:scale(1.1);}
+
+/* CHAT TAB */
+#tabChat{flex-direction:column;}
+.char-strip{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;flex-shrink:0;scrollbar-width:none;border-bottom:1px solid var(--border);background:rgba(6,8,16,.8);}
+.char-strip::-webkit-scrollbar{display:none;}
+.char-pill{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;flex-shrink:0;padding:8px 12px;background:var(--card);border:1px solid var(--border);border-radius:var(--r2);transition:all .2s;min-width:68px;}
+.char-pill.active{border-color:var(--a1);background:rgba(79,195,247,.08);}
+.char-pill:hover{border-color:var(--border2);}
+.char-av{font-size:24px;}
+.char-nm{font-size:9px;font-weight:700;font-family:var(--fg);letter-spacing:.5px;}
+.char-role{font-size:8px;color:var(--t4);font-family:var(--fg);}
+.chat-win{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;}
+.chat-win::-webkit-scrollbar{display:none;}
+.bubble-row{display:flex;align-items:flex-end;gap:8px;}
+.bubble-row.ai{flex-direction:row;}
+.bubble-row.user{flex-direction:row-reverse;}
+.bav{width:32px;height:32px;border-radius:50%;background:var(--card2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.bubble{max-width:78%;padding:11px 14px;border-radius:18px;font-size:13px;line-height:1.5;animation:bubbleIn .3s cubic-bezier(.34,1.56,.64,1);}
+.bubble-row.ai .bubble{background:var(--card2);border:1px solid var(--border);border-bottom-left-radius:4px;color:var(--t1);}
+.bubble-row.user .bubble{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border-bottom-right-radius:4px;}
+@keyframes bubbleIn{from{opacity:0;transform:scale(.85);}to{opacity:1;transform:scale(1);}}
+.typing-dots{display:flex;gap:5px;padding:4px;}
+.typing-dots span{width:7px;height:7px;border-radius:50%;background:var(--a1);animation:typingBounce 1.2s ease-in-out infinite;}
+.typing-dots span:nth-child(2){animation-delay:.2s;}
+.typing-dots span:nth-child(3){animation-delay:.4s;}
+@keyframes typingBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.ai-label{font-size:9px;letter-spacing:1px;color:var(--a1);font-family:var(--fg);font-weight:700;margin-bottom:2px;}
+.chat-bar{display:flex;align-items:center;gap:8px;padding:10px 12px max(12px,env(safe-area-inset-bottom));background:rgba(6,8,16,.97);border-top:1px solid var(--border);flex-shrink:0;}
+.chat-input{flex:1;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:10px 16px;color:var(--t1);font-family:var(--fb);font-size:13px;outline:none;transition:border-color .2s;}
+.chat-input:focus{border-color:var(--a1);}
+.chat-input::placeholder{color:var(--t4);}
+.send-btn{width:40px;height:40px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s;flex-shrink:0;box-shadow:0 0 16px rgba(79,195,247,.3);}
+.send-btn:hover{transform:scale(1.1);}
+
+/* GAMES TAB */
+.diff-tabs{display:flex;gap:6px;margin-bottom:16px;overflow-x:auto;scrollbar-width:none;padding:2px 0;}
+.diff-tabs::-webkit-scrollbar{display:none;}
+.diff-tab{padding:7px 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--t2);font-size:10px;font-weight:700;cursor:pointer;transition:all .2s;font-family:var(--fg);letter-spacing:.5px;flex-shrink:0;}
+.diff-tab.active{background:linear-gradient(135deg,var(--a2),var(--a6));border-color:transparent;color:#fff;box-shadow:0 0 16px rgba(156,100,248,.3);}
+.games-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.game-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r1);padding:18px 14px;cursor:pointer;transition:all .3s cubic-bezier(.34,1.56,.64,1);text-align:center;position:relative;overflow:hidden;}
+.game-card::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0),rgba(255,255,255,.02));}
+.game-card:hover,.game-card:active{transform:translateY(-5px) scale(1.02);}
+.gc-icon{font-size:36px;display:block;margin-bottom:10px;}
+.gc-name{font-size:13px;font-weight:800;margin-bottom:6px;}
+.gc-xp{display:inline-block;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.2);border-radius:20px;padding:2px 10px;font-size:10px;font-weight:700;color:var(--a3);font-family:var(--fg);}
+.story-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.story-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:14px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:all .2s;}
+.story-item:hover{border-color:var(--border2);transform:translateX(4px);}
+.si-icon{font-size:32px;}
+.si-title{font-size:14px;font-weight:800;}
+.si-tag{display:inline-block;background:rgba(79,195,247,.1);border:1px solid rgba(79,195,247,.18);border-radius:20px;padding:2px 8px;font-size:9px;font-weight:700;color:var(--a1);font-family:var(--fg);margin-top:4px;}
+.si-xp{margin-left:auto;font-size:13px;font-weight:800;color:var(--a3);font-family:var(--fg);}
+.leader-list{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.leader-item{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:12px 14px;display:flex;align-items:center;gap:12px;}
+.leader-item.me{border-color:rgba(79,195,247,.3);background:rgba(79,195,247,.05);}
+.li-rank{font-family:var(--fh);font-size:14px;font-weight:900;width:24px;text-align:center;}
+.li-av{font-size:24px;}
+.li-name{font-size:13px;font-weight:800;flex:1;}
+.li-xp{font-size:12px;font-weight:700;color:var(--a3);font-family:var(--fg);}
+
+/* PROFILE TAB */
+.prof-hero{background:linear-gradient(135deg,rgba(156,100,248,.12),rgba(79,195,247,.06));border:1px solid rgba(156,100,248,.2);border-radius:var(--r1);padding:20px;display:flex;align-items:center;gap:16px;margin-bottom:16px;position:relative;overflow:hidden;}
+.prof-av-wrap{position:relative;}
+.prof-av{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--a2),var(--a6));display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;box-shadow:0 0 24px rgba(156,100,248,.4);}
+.prof-lv-badge{position:absolute;bottom:-2px;right:-4px;background:linear-gradient(135deg,var(--a3),var(--a8));border-radius:20px;padding:2px 7px;font-size:9px;font-weight:900;color:#000;font-family:var(--fh);}
+.prof-name{font-family:var(--fh);font-size:18px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.prof-sublabel{font-size:11px;color:var(--t4);font-family:var(--fg);margin-top:2px;}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r1);padding:16px;text-align:center;transition:all .2s;}
+.stat-card:hover{border-color:var(--border2);}
+.sc-num{font-family:var(--fh);font-size:28px;font-weight:900;line-height:1;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sc-lbl{font-size:9px;letter-spacing:1.5px;color:var(--t4);font-family:var(--fg);margin-top:4px;}
+.badges-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px;}
+.badge-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:12px 6px;text-align:center;transition:all .2s;}
+.badge-card.earned{border-color:rgba(245,158,11,.3);box-shadow:0 0 14px rgba(245,158,11,.1);}
+.badge-card:not(.earned){opacity:.3;filter:grayscale(1);}
+.badge-icon{font-size:24px;display:block;margin-bottom:4px;}
+.badge-name{font-size:8px;color:var(--t4);font-family:var(--fg);font-weight:700;}
+.lang-prog-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.lp-row{background:var(--card);border:1px solid var(--border);border-radius:var(--r2);padding:13px 14px;display:flex;align-items:center;gap:12px;}
+.lp-flag{font-size:22px;}
+.lp-info{flex:1;}
+.lp-name{font-size:13px;font-weight:800;}
+.lp-bar{height:3px;background:var(--card2);border-radius:2px;margin-top:6px;overflow:hidden;}
+.lp-fill{height:100%;border-radius:2px;transition:width .8s;}
+.lp-pct{font-size:11px;font-weight:700;color:var(--t2);font-family:var(--fg);flex-shrink:0;}
+.change-lang-btn{width:100%;padding:14px;border-radius:var(--r2);background:var(--card);border:1px solid var(--border);color:var(--t1);font-family:var(--fb);font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.change-lang-btn:hover{border-color:var(--a1);color:var(--a1);}
+
+/* QUIZ OVERLAY */
+.quiz-overlay{position:fixed;inset:0;z-index:200;background:rgba(3,4,10,.97);backdrop-filter:blur(20px);display:none;flex-direction:column;padding:0;max-width:430px;margin:0 auto;animation:fadeIn .3s ease;}
+.quiz-overlay.open{display:flex;}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.quiz-close{background:var(--card);border:1px solid var(--border);border-radius:50%;width:34px;height:34px;cursor:pointer;color:var(--t1);font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.quiz-close:hover{border-color:var(--a5);color:var(--a5);}
+.quiz-meta{font-size:12px;color:var(--t2);font-family:var(--fg);}
+.quiz-score{font-size:14px;font-weight:800;color:var(--a3);}
+.quiz-prog-wrap{height:4px;background:var(--card2);flex-shrink:0;}
+.quiz-prog-fill{height:100%;background:linear-gradient(90deg,var(--a1),var(--a2));transition:width .4s;}
+.quiz-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;gap:24px;overflow-y:auto;}
+.quiz-emoji{font-size:80px;animation:float 3s ease-in-out infinite;}
+.quiz-question{text-align:center;}
+.quiz-q-label{font-size:9px;letter-spacing:2px;color:var(--t4);font-family:var(--fh);margin-bottom:6px;}
+.quiz-q-text{font-size:20px;font-weight:800;line-height:1.3;}
+.quiz-opts{display:flex;flex-direction:column;gap:10px;width:100%;}
+.quiz-opt{background:var(--card);border:2px solid var(--border);border-radius:var(--r2);padding:16px 18px;text-align:left;font-family:var(--fb);font-size:14px;font-weight:700;color:var(--t1);cursor:pointer;transition:all .2s;}
+.quiz-opt:hover:not(:disabled){border-color:var(--a1);background:rgba(79,195,247,.06);}
+.quiz-opt.correct{border-color:var(--a4);background:rgba(52,211,153,.12);color:var(--a4);}
+.quiz-opt.wrong{border-color:var(--a5);background:rgba(248,113,113,.1);color:var(--a5);}
+
+/* ACHIEVEMENT POPUP */
+.achievement-popup{position:fixed;top:80px;left:50%;transform:translateX(-50%) translateY(-120px);z-index:400;max-width:320px;width:calc(100% - 32px);background:var(--card2);border:1px solid rgba(245,158,11,.35);border-radius:var(--r1);padding:16px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 30px rgba(245,158,11,.15);transition:transform .5s cubic-bezier(.34,1.56,.64,1),opacity .4s;opacity:0;}
+.achievement-popup.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.ach-icon{font-size:40px;filter:drop-shadow(0 0 12px #F59E0B);}
+.ach-label{font-size:9px;letter-spacing:2px;color:var(--a3);font-family:var(--fh);}
+.ach-title{font-size:15px;font-weight:900;margin-top:2px;}
+.ach-desc{font-size:11px;color:var(--t2);margin-top:2px;}
+
+/* TOAST */
+#toast{position:fixed;top:76px;right:14px;background:var(--card2);border:1px solid var(--a1);border-radius:var(--r2);padding:10px 16px;font-size:12px;font-weight:700;color:var(--a1);z-index:500;pointer-events:none;box-shadow:var(--glow1),0 8px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(-12px) scale(.95);transition:all .3s cubic-bezier(.34,1.56,.64,1);max-width:220px;}
+#toast.show{opacity:1;transform:translateY(0) scale(1);}
+
+/* MYSTERY BOX */
+.mystery-box-overlay{position:fixed;inset:0;z-index:300;background:rgba(3,4,10,.95);backdrop-filter:blur(20px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:24px;max-width:430px;margin:0 auto;}
+.mystery-box-overlay.open{display:flex;}
+.mystery-box{font-size:100px;cursor:pointer;animation:boxFloat 2s ease-in-out infinite;filter:drop-shadow(0 0 30px var(--a3));transition:transform .3s;}
+.mystery-box:hover{transform:scale(1.1);}
+@keyframes boxFloat{0%,100%{transform:translateY(0) rotate(-3deg);}50%{transform:translateY(-15px) rotate(3deg);}}
+.mystery-box-title{font-family:var(--fh);font-size:20px;letter-spacing:3px;text-align:center;}
+.mystery-box-desc{font-size:13px;color:var(--t2);text-align:center;}
+
+/* DAILY CHALLENGE */
+.challenge-banner{background:linear-gradient(135deg,rgba(52,211,153,.12),rgba(79,195,247,.06));border:1px solid rgba(52,211,153,.22);border-radius:var(--r1);padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:16px;cursor:pointer;transition:all .25s;}
+.challenge-banner:hover{transform:translateY(-2px);}
+.cb-icon{font-size:36px;animation:float 3s ease-in-out infinite .8s;}
+.cb-label{font-size:9px;letter-spacing:2px;color:var(--a4);font-family:var(--fh);}
+.cb-title{font-size:14px;font-weight:800;margin-top:2px;}
+.cb-bar{height:4px;background:var(--card2);border-radius:2px;margin-top:6px;overflow:hidden;width:100%;}
+.cb-fill{height:100%;background:linear-gradient(90deg,var(--a4),var(--a1));border-radius:2px;}
+
+/* UTILITY */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.shimmer-text{background:linear-gradient(90deg,var(--t1) 0%,var(--a1) 40%,var(--a2) 60%,var(--t1) 100%);background-size:300% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmerMove 3s linear infinite;}
+@keyframes shimmerMove{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+.tag{display:inline-block;background:rgba(79,195,247,.1);border:1px solid rgba(79,195,247,.18);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:700;color:var(--a1);font-family:var(--fg);}
+.tag-purple{background:rgba(156,100,248,.1);border-color:rgba(156,100,248,.2);color:var(--a2);}
+.tag-gold{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.2);color:var(--a3);}
+.tag-green{background:rgba(52,211,153,.1);border-color:rgba(52,211,153,.2);color:var(--a4);}
+.footer-credit{text-align:center;padding:10px;font-family:var(--fh);font-size:8px;letter-spacing:2px;color:var(--t4);opacity:.6;}
+.confetti-burst{position:fixed;top:50%;left:50%;z-index:600;pointer-events:none;transform:translate(-50%,-50%);}
+.confetti-piece{position:absolute;width:10px;height:10px;border-radius:2px;animation:confettiExplode 1s ease-out forwards;}
+@keyframes confettiExplode{0%{transform:translate(0,0) rotate(0deg);opacity:1;}100%{transform:translate(var(--dx),var(--dy)) rotate(720deg);opacity:0;}}
+
+@media(max-height:680px){
+  .speak-wrap{gap:12px;padding:12px 14px 90px;}
+  .word-card{padding:22px 18px;}
+  .wc-emoji{font-size:50px;margin-bottom:8px;}
+  .wc-word{font-size:36px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-canvas">
+  <div class="orb orb1"></div><div class="orb orb2"></div>
+  <div class="orb orb3"></div><div class="orb orb4"></div>
+</div>
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+
+<div id="app">
+
+<!-- SPLASH -->
+<div id="splash" class="screen active">
+  <div class="splash-logo-wrap">
+    <div class="ring-orbit"></div><div class="ring-orbit"></div>
+    <div class="splash-logo">🌐</div>
+  </div>
+  <div>
+    <div class="splash-title">LINGUAVERSE</div>
+    <div class="splash-infinity">∞ INFINITY</div>
+    <div class="splash-sub">AI · SPEAK · MASTER · EVOLVE</div>
+  </div>
+  <p class="splash-desc">The world's most advanced AI language learning platform. 20,000 levels. Real pronunciation AI. Your journey begins now.</p>
+  <div class="lang-grid" id="langGrid"></div>
+  <div class="splash-footer">✦ AI POWERED &nbsp;·&nbsp; 20K LEVELS &nbsp;·&nbsp; 7 LANGUAGES ✦</div>
+  <div class="footer-credit">MADE BY UMAR &nbsp;·&nbsp; OWNED BY MEC</div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" class="screen" style="flex-direction:column;">
+  <div class="header">
+    <div class="h-logo">LV∞</div>
+    <div class="h-stats">
+      <div class="h-stat">🔥<span id="hStreak">0</span></div>
+      <div class="h-stat">⚡<span id="hXP">0</span></div>
+      <div class="h-stat">🪙<span id="hCoins">0</span></div>
+    </div>
+    <button class="h-lang-btn" id="hLangBtn" onclick="goSplash()">🌐 Lang</button>
+  </div>
+  <div class="xp-track">
+    <div class="xp-fill" id="xpBar" style="width:0%"><div class="xp-glow"></div></div>
+  </div>
+
+  <div style="flex:1;overflow:hidden;position:relative;">
+
+    <!-- HOME TAB -->
+    <div id="tabHome" class="tab-pane active-tab scroll-area">
+      <div class="page-pad">
+        <div class="streak-card">
+          <div class="streak-fire" id="streakFire">🔥</div>
+          <div class="streak-info">
+            <h3 id="streakNum">0 Day Streak!</h3>
+            <p id="streakSub">START YOUR JOURNEY</p>
+            <div class="stat-chips">
+              <span class="chip" id="xpChip">⚡ 0 XP</span>
+              <span class="chip" id="coinChip">🪙 0 Coins</span>
+              <span class="chip" id="levelChip">🏆 Level 1</span>
+            </div>
+          </div>
+        </div>
+        <div class="daily-reward" id="dailyRewardCard">
+          <div class="dr-icon">🎁</div>
+          <div>
+            <div class="dr-label">DAILY REWARD</div>
+            <div class="dr-title" id="drTitle">Day 1 Reward Ready!</div>
+            <div class="dr-tag" id="drTag">+50 XP · +30 Coins</div>
+          </div>
+          <button class="dr-claim" id="drClaimBtn" onclick="claimDailyReward()">CLAIM</button>
+        </div>
+        <div class="challenge-banner" onclick="switchTab('games')">
+          <div class="cb-icon">⚔️</div>
+          <div style="flex:1;">
+            <div class="cb-label">DAILY CHALLENGE</div>
+            <div class="cb-title">Speak 10 Words Today</div>
+            <div class="cb-bar"><div class="cb-fill" id="challengeBar" style="width:0%"></div></div>
+          </div>
+          <span class="tag tag-green" id="challengeCount">0/10</span>
+        </div>
+        <div class="word-of-day" onclick="switchTab('speak')">
+          <div class="wod-emoji" id="wodEmoji">👋</div>
+          <div>
+            <div class="wod-label">WORD OF THE DAY</div>
+            <div class="wod-word" id="wodWord">Hello</div>
+            <div class="wod-phone" id="wodPhone">/heh-LOH/</div>
+            <div class="wod-trans" id="wodTrans">A greeting</div>
+          </div>
+        </div>
+        <div class="section-head">LESSONS</div>
+        <div class="lessons-grid">
+          <div class="lesson-card lc-speak" onclick="switchTab('speak')">
+            <span class="lc-icon">🎤</span><div class="lc-name">Speaking</div>
+            <div class="lc-sub">AI Pronunciation</div>
+            <div class="lc-bar"><div class="lc-fill" id="speakProg" style="width:0%;background:var(--a1)"></div></div>
+            <div class="lc-pct" id="speakPct">0% complete</div>
+          </div>
+          <div class="lesson-card lc-vocab" onclick="switchTab('vocab')">
+            <span class="lc-icon">📖</span><div class="lc-name">Vocabulary</div>
+            <div class="lc-sub">Word Building</div>
+            <div class="lc-bar"><div class="lc-fill" id="vocabProg" style="width:0%;background:var(--a3)"></div></div>
+            <div class="lc-pct" id="vocabPct">0% complete</div>
+          </div>
+          <div class="lesson-card lc-grammar" onclick="openQuiz()">
+            <span class="lc-icon">🧠</span><div class="lc-name">Quiz Mode</div>
+            <div class="lc-sub">Test Knowledge</div>
+            <div class="lc-bar"><div class="lc-fill" id="grammarProg" style="width:0%;background:var(--a4)"></div></div>
+            <div class="lc-pct" id="grammarPct">0% complete</div>
+          </div>
+          <div class="lesson-card lc-convo" onclick="switchTab('chat')">
+            <span class="lc-icon">💬</span><div class="lc-name">AI Chat</div>
+            <div class="lc-sub">Live Conversation</div>
+            <div class="lc-bar"><div class="lc-fill" id="chatProg" style="width:0%;background:var(--a5)"></div></div>
+            <div class="lc-pct" id="chatPct">0% complete</div>
+          </div>
+        </div>
+        <div class="section-head">LEVEL MAP</div>
+        <div class="level-map"><div class="lm-scroll" id="levelMapScroll"></div></div>
+        <div class="section-head">EXPLORE WORLD</div>
+        <div class="world-grid" id="worldGrid"></div>
+        <div class="footer-credit">MADE BY UMAR &nbsp;·&nbsp; OWNED BY MEC</div>
+      </div>
+    </div>
+
+    <!-- SPEAK TAB -->
+    <div id="tabSpeak" class="tab-pane scroll-area" style="display:none;">
+      <div class="speak-wrap">
+        <div class="speak-header">
+          <div class="level-badge" id="speakLevelBadge">LEVEL 1</div>
+          <div class="word-nav">
+            <button class="btn btn-ghost btn-sm" onclick="prevWord()">‹</button>
+            <div class="word-counter" id="wordCounter">1 / 10</div>
+            <button class="btn btn-ghost btn-sm" onclick="nextWordForce()">›</button>
+          </div>
+        </div>
+        <div class="word-card" id="wordCard">
+          <div class="wc-level-tag" id="wcLevelTag">LVL 1</div>
+          <span class="wc-emoji" id="wcEmoji">👋</span>
+          <div class="wc-word" id="wcWord">Hello</div>
+          <div class="wc-phone" id="wcPhone">/heh-LOH/</div>
+          <div class="wc-trans" id="wcTrans">A greeting</div>
+        </div>
+        <div class="wave-container" id="waveContainer" style="visibility:hidden;"></div>
+        <div class="mic-stage">
+          <div class="mic-ring r1"></div>
+          <div class="mic-ring r2"></div>
+          <div class="mic-ring r3"></div>
+          <button class="mic-btn idle" id="micBtn" onclick="toggleMic()">🎙️</button>
+        </div>
+        <div class="mic-hint" id="micHint">TAP MICROPHONE TO SPEAK</div>
+        <div class="score-card" id="scoreCard" style="display:none;">
+          <div class="score-row">
+            <div class="acc-ring-wrap">
+              <svg class="acc-ring-svg" width="100" height="100" viewBox="0 0 100 100">
+                <circle class="acc-ring-bg" cx="50" cy="50" r="42"/>
+                <circle class="acc-ring-fill" id="accRingFill" cx="50" cy="50" r="42" stroke-dasharray="0 264" stroke-dashoffset="0"/>
+              </svg>
+              <div class="acc-center">
+                <div class="acc-num" id="scoreNum">0</div>
+                <div class="acc-lbl">SCORE</div>
+              </div>
+            </div>
+            <div class="score-info">
+              <div class="score-label">PRONUNCIATION ACCURACY</div>
+              <div class="score-bar-wrap"><div class="score-bar" id="scoreBar" style="width:0%"></div></div>
+              <div class="score-msg" id="scoreMsg">Keep practicing!</div>
+            </div>
+          </div>
+          <div class="score-detail">
+            <div class="sd-item"><div class="sd-val" id="sdAccent">—</div><div class="sd-lbl">ACCENT</div></div>
+            <div class="sd-item"><div class="sd-val" id="sdClarity">—</div><div class="sd-lbl">CLARITY</div></div>
+            <div class="sd-item"><div class="sd-val" id="sdPace">—</div><div class="sd-lbl">PACE</div></div>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost" onclick="prevWord()">‹ Prev</button>
+          <button class="btn btn-primary" onclick="toggleMic()">🎙️ Speak</button>
+          <button class="btn btn-ghost" onclick="nextWordForce()">Next ›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOCAB TAB -->
+    <div id="tabVocab" class="tab-pane scroll-area" style="display:none;">
+      <div class="page-pad">
+        <div class="section-head">VOCABULARY BUILDER</div>
+        <div class="flash-scene" onclick="flipCard()">
+          <div class="flash-card-3d" id="flashCard3d" style="min-height:190px;">
+            <div class="flash-face front">
+              <div class="flash-emoji" id="fcEmoji">👋</div>
+              <div class="flash-word" id="fcWord">Hello</div>
+              <div class="flash-phone" id="fcPhone">/heh-LOH/</div>
+              <div class="flash-tip">TAP TO FLIP</div>
+            </div>
+            <div class="flash-face back">
+              <div style="font-size:30px;">💡</div>
+              <div class="flash-answer" id="fcTrans">A greeting</div>
+              <div style="font-size:13px;color:var(--t2);">Meaning revealed!</div>
+              <div class="flash-tip">TAP TO FLIP BACK</div>
+            </div>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-bottom:18px;">
+          <button class="btn btn-ghost btn-sm" onclick="prevWord()">‹ Prev</button>
+          <span class="tag tag-purple" id="vocabCounter">1 / 10</span>
+          <button class="btn btn-primary btn-sm" onclick="nextWordForce()">Next ›</button>
+        </div>
+        <div class="section-head">ALL WORDS</div>
+        <div class="vocab-list" id="vocabList"></div>
+      </div>
+    </div>
+
+    <!-- CHAT TAB -->
+    <div id="tabChat" class="tab-pane" style="display:none;flex-direction:column;height:100%;overflow:hidden;">
+      <div class="char-strip" id="charStrip"></div>
+      <div class="chat-win" id="chatWin"></div>
+      <div class="chat-bar">
+        <input class="chat-input" id="chatInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="send-btn" onclick="sendMsg()">➤</button>
+      </div>
+    </div>
+
+    <!-- GAMES TAB -->
+    <div id="tabGames" class="tab-pane scroll-area" style="display:none;">
+      <div class="page-pad">
+        <div class="section-head">DIFFICULTY</div>
+        <div class="diff-tabs" id="diffTabs"></div>
+        <div class="section-head">MINI GAMES</div>
+        <div class="games-grid" id="gamesGrid"></div>
+        <div class="section-head">LEADERBOARD</div>
+        <div class="leader-list" id="leaderList"></div>
+        <div class="section-head">STORY ADVENTURES</div>
+        <div class="story-list" id="storyList"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE TAB -->
+    <div id="tabProfile" class="tab-pane scroll-area" style="display:none;">
+      <div class="page-pad">
+        <div class="prof-hero">
+          <div class="prof-av-wrap">
+            <div class="prof-av" id="profAv">🧑‍🚀</div>
+            <div class="prof-lv-badge" id="profLvBadge">Lv 1</div>
+          </div>
+          <div>
+            <div class="prof-name shimmer-text">LINGUIST</div>
+            <div class="prof-sublabel" id="profLangLabel">Learning English</div>
+            <div class="stat-chips" style="margin-top:8px;">
+              <span class="chip" id="profXP">⚡ 0 XP</span>
+              <span class="chip" id="profCoins">🪙 0</span>
+              <span class="chip" id="profStreak">🔥 0 days</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="sc-num" id="statWords">0</div><div class="sc-lbl">WORDS LEARNED</div></div>
+          <div class="stat-card"><div class="sc-num" id="statAccuracy">0%</div><div class="sc-lbl">ACCURACY</div></div>
+          <div class="stat-card"><div class="sc-num" id="statLessons">0</div><div class="sc-lbl">LESSONS DONE</div></div>
+          <div class="stat-card"><div class="sc-num" id="statLevel">1</div><div class="sc-lbl">CURRENT LEVEL</div></div>
+        </div>
+        <div class="section-head">ACHIEVEMENT BADGES</div>
+        <div class="badges-grid" id="badgesGrid"></div>
+        <div class="section-head">LANGUAGE PROGRESS</div>
+        <div class="lang-prog-list" id="langProgList"></div>
+        <button class="change-lang-btn" onclick="goSplash()">🌐 Change Language</button>
+        <div class="footer-credit" style="margin-top:16px;">MADE BY UMAR &nbsp;·&nbsp; OWNED BY MEC</div>
+      </div>
+    </div>
+
+  </div>
+  <nav class="bottom-nav" id="bottomNav"></nav>
+</div>
+
+<!-- QUIZ OVERLAY -->
+<div class="quiz-overlay" id="quizOverlay">
+  <div class="quiz-top">
+    <button class="quiz-close" onclick="closeQuiz()">✕</button>
+    <div class="quiz-meta"><span id="qMeta">Question 1 / 10</span></div>
+    <div class="quiz-score">Score: <span id="qScore">0</span></div>
+  </div>
+  <div class="quiz-prog-wrap"><div class="quiz-prog-fill" id="qProgFill" style="width:0%"></div></div>
+  <div class="quiz-body">
+    <div class="quiz-emoji" id="qEmoji">👋</div>
+    <div class="quiz-question">
+      <div class="quiz-q-label">WHAT DOES THIS MEAN?</div>
+      <div class="quiz-q-text" id="qText"></div>
+    </div>
+    <div class="quiz-opts" id="qOpts"></div>
+  </div>
+</div>
+
+<!-- MYSTERY BOX OVERLAY -->
+<div class="mystery-box-overlay" id="mysteryBoxOverlay">
+  <div class="mystery-box-title shimmer-text">🎊 MYSTERY REWARD!</div>
+  <div class="mystery-box" id="mysteryBoxIcon" onclick="openMysteryBox()">📦</div>
+  <div class="mystery-box-desc" id="mysteryBoxDesc">Tap to open your mystery reward!</div>
+  <button class="btn btn-ghost" onclick="closeMysteryBox()">Skip</button>
+</div>
+
+<!-- ACHIEVEMENT POPUP -->
+<div class="achievement-popup" id="achievementPopup">
+  <div class="ach-icon" id="achIcon">🏆</div>
+  <div>
+    <div class="ach-label">ACHIEVEMENT UNLOCKED</div>
+    <div class="ach-title" id="achTitle">First Word!</div>
+    <div class="ach-desc" id="achDesc">You spoke your first word!</div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<div class="confetti-burst" id="confettiBurst"></div>
+
+</div>
+
+<script>
+/* ══════════════════════════════════════════════
+   LINGUAVERSE INFINITY — FULL GAME ENGINE
+══════════════════════════════════════════════ */
+
+// ═══ DATA ═══
+const LANGUAGES = [
+  {flag:'🇬🇧', native:'English',  name:'ENGLISH',  code:'en', color:'#4FC3F7'},
+  {flag:'🇪🇸', native:'Español',  name:'SPANISH',  code:'es', color:'#F59E0B'},
+  {flag:'🇫🇷', native:'Français', name:'FRENCH',   code:'fr', color:'#F87171'},
+  {flag:'🇯🇵', native:'日本語',    name:'JAPANESE', code:'ja', color:'#E879F9'},
+  {flag:'🇩🇪', native:'Deutsch',  name:'GERMAN',   code:'de', color:'#34D399'},
+  {flag:'🇦🇪', native:'العربية',  name:'ARABIC',   code:'ar', color:'#9C64F8'},
+  {flag:'🇨🇳', native:'中文',     name:'CHINESE',  code:'zh', color:'#FB923C'},
+];
+
+const WORDS_BY_LANG = {
+  en:[
+    {emoji:'👋',word:'Hello',phone:'/heh-LOH/',trans:'A greeting',level:1},
+    {emoji:'🌙',word:'Goodbye',phone:'/good-BYE/',trans:'A farewell',level:1},
+    {emoji:'🙏',word:'Please',phone:'/pleez/',trans:'Polite request',level:1},
+    {emoji:'😊',word:'Thanks',phone:'/thankss/',trans:'Gratitude',level:1},
+    {emoji:'🏠',word:'Home',phone:'/hohm/',trans:'Where you live',level:2},
+    {emoji:'🌊',word:'Water',phone:'/WAW-ter/',trans:'H₂O liquid',level:2},
+    {emoji:'🍎',word:'Apple',phone:'/AP-ul/',trans:'A red fruit',level:2},
+    {emoji:'📚',word:'Book',phone:'/buk/',trans:'Pages with words',level:2},
+    {emoji:'🌟',word:'Star',phone:'/staar/',trans:'Shines at night',level:3},
+    {emoji:'❤️',word:'Love',phone:'/luv/',trans:'Deep affection',level:3},
+  ],
+  es:[
+    {emoji:'👋',word:'Hola',phone:'/OH-lah/',trans:'Hello',level:1},
+    {emoji:'🌙',word:'Adiós',phone:'/ah-DYOS/',trans:'Goodbye',level:1},
+    {emoji:'🙏',word:'Por favor',phone:'/por fah-VOR/',trans:'Please',level:1},
+    {emoji:'😊',word:'Gracias',phone:'/GRAH-syahs/',trans:'Thank you',level:1},
+    {emoji:'🏠',word:'Casa',phone:'/KAH-sah/',trans:'House',level:2},
+    {emoji:'🌊',word:'Agua',phone:'/AH-gwah/',trans:'Water',level:2},
+    {emoji:'🍎',word:'Manzana',phone:'/man-SAH-nah/',trans:'Apple',level:2},
+    {emoji:'📚',word:'Libro',phone:'/LEE-broh/',trans:'Book',level:2},
+    {emoji:'🌟',word:'Estrella',phone:'/es-TREH-yah/',trans:'Star',level:3},
+    {emoji:'❤️',word:'Amor',phone:'/ah-MOR/',trans:'Love',level:3},
+  ],
+  fr:[
+    {emoji:'👋',word:'Bonjour',phone:'/bon-ZHOOR/',trans:'Hello',level:1},
+    {emoji:'🌙',word:'Au revoir',phone:'/oh reh-VWAR/',trans:'Goodbye',level:1},
+    {emoji:'🙏',word:'S\'il vous plaît',phone:'/seel voo PLAY/',trans:'Please',level:1},
+    {emoji:'😊',word:'Merci',phone:'/mehr-SEE/',trans:'Thank you',level:1},
+    {emoji:'🏠',word:'Maison',phone:'/meh-ZON/',trans:'House',level:2},
+    {emoji:'🌊',word:'Eau',phone:'/oh/',trans:'Water',level:2},
+    {emoji:'🍎',word:'Pomme',phone:'/pom/',trans:'Apple',level:2},
+    {emoji:'📚',word:'Livre',phone:'/LEE-vruh/',trans:'Book',level:2},
+    {emoji:'🌟',word:'Étoile',phone:'/ay-TWAHL/',trans:'Star',level:3},
+    {emoji:'❤️',word:'Amour',phone:'/ah-MOOR/',trans:'Love',level:3},
+  ],
+  ja:[
+    {emoji:'👋',word:'こんにちは',phone:'/kon-nee-chee-wa/',trans:'Hello',level:1},
+    {emoji:'🌙',word:'さようなら',phone:'/sa-yo-na-ra/',trans:'Goodbye',level:1},
+    {emoji:'🙏',word:'おねがいします',phone:'/o-ne-gai-shi-mas/',trans:'Please',level:1},
+    {emoji:'😊',word:'ありがとう',phone:'/a-ri-ga-tō/',trans:'Thank you',level:1},
+    {emoji:'🏠',word:'いえ',phone:'/i-e/',trans:'House',level:2},
+    {emoji:'🌊',word:'みず',phone:'/mi-zu/',trans:'Water',level:2},
+    {emoji:'🍎',word:'りんご',phone:'/rin-go/',trans:'Apple',level:2},
+    {emoji:'📚',word:'ほん',phone:'/hon/',trans:'Book',level:2},
+    {emoji:'🌟',word:'ほし',phone:'/ho-shi/',trans:'Star',level:3},
+    {emoji:'❤️',word:'あい',phone:'/a-i/',trans:'Love',level:3},
+  ],
+  de:[
+    {emoji:'👋',word:'Hallo',phone:'/HAH-loh/',trans:'Hello',level:1},
+    {emoji:'🌙',word:'Tschüss',phone:'/chüss/',trans:'Goodbye',level:1},
+    {emoji:'🙏',word:'Bitte',phone:'/BIT-teh/',trans:'Please',level:1},
+    {emoji:'😊',word:'Danke',phone:'/DAHN-keh/',trans:'Thank you',level:1},
+    {emoji:'🏠',word:'Haus',phone:'/howss/',trans:'House',level:2},
+    {emoji:'🌊',word:'Wasser',phone:'/VAS-er/',trans:'Water',level:2},
+    {emoji:'🍎',word:'Apfel',phone:'/AP-fel/',trans:'Apple',level:2},
+    {emoji:'📚',word:'Buch',phone:'/boog/',trans:'Book',level:2},
+    {emoji:'🌟',word:'Stern',phone:'/shtern/',trans:'Star',level:3},
+    {emoji:'❤️',word:'Liebe',phone:'/LEE-beh/',trans:'Love',level:3},
+  ],
+  ar:[
+    {emoji:'👋',word:'مرحبا',phone:'/mar-HAH-bah/',trans:'Hello',level:1},
+    {emoji:'🌙',word:'وداعاً',phone:'/wa-DAA-an/',trans:'Goodbye',level:1},
+    {emoji:'🙏',word:'من فضلك',phone:'/min FADH-lik/',trans:'Please',level:1},
+    {emoji:'😊',word:'شكراً',phone:'/SHUK-ran/',trans:'Thank you',level:1},
+    {emoji:'🏠',word:'بيت',phone:'/bayt/',trans:'House',level:2},
+    {emoji:'🌊',word:'ماء',phone:'/maa/',trans:'Water',level:2},
+    {emoji:'🍎',word:'تفاحة',phone:'/tuf-FAH-ha/',trans:'Apple',level:2},
+    {emoji:'📚',word:'كتاب',phone:'/ki-TAAB/',trans:'Book',level:2},
+    {emoji:'🌟',word:'نجمة',phone:'/NAJ-mah/',trans:'Star',level:3},
+    {emoji:'❤️',word:'حب',phone:'/hubb/',trans:'Love',level:3},
+  ],
+  zh:[
+    {emoji:'👋',word:'你好',phone:'/nǐ hǎo/',trans:'Hello',level:1},
+    {emoji:'🌙',word:'再见',phone:'/zài jiàn/',trans:'Goodbye',level:1},
+    {emoji:'🙏',word:'请',phone:'/qǐng/',trans:'Please',level:1},
+    {emoji:'😊',word:'谢谢',phone:'/xiè xie/',trans:'Thank you',level:1},
+    {emoji:'🏠',word:'家',phone:'/jiā/',trans:'House',level:2},
+    {emoji:'🌊',word:'水',phone:'/shuǐ/',trans:'Water',level:2},
+    {emoji:'🍎',word:'苹果',phone:'/píng guǒ/',trans:'Apple',level:2},
+    {emoji:'📚',word:'书',phone:'/shū/',trans:'Book',level:2},
+    {emoji:'🌟',word:'星星',phone:'/xīng xing/',trans:'Star',level:3},
+    {emoji:'❤️',word:'爱',phone:'/ài/',trans:'Love',level:3},
+  ],
+};
+
+const CHARACTERS = [
+  {av:'👩‍🏫',nm:'NOVA',role:'Teacher',   personality:'encouraging and patient'},
+  {av:'🤖',nm:'ARIA',role:'AI Tutor',  personality:'precise and analytical'},
+  {av:'🧙‍♂️',nm:'LEX', role:'Grammar',  personality:'wise and detailed'},
+  {av:'🦊',nm:'KIRA',role:'Slang',     personality:'fun and casual'},
+  {av:'👨‍💼',nm:'MAX', role:'Business', personality:'professional and formal'},
+];
+
+const GAMES = [
+  {icon:'⚡',name:'Speed Match',xp:'+25 XP',desc:'Match words fast'},
+  {icon:'🎯',name:'Word Sniper',xp:'+30 XP',desc:'Precision vocab'},
+  {icon:'🔤',name:'Anagram',   xp:'+20 XP',desc:'Unscramble words'},
+  {icon:'🧩',name:'Fill Blank', xp:'+35 XP',desc:'Complete sentences'},
+];
+
+const STORIES = [
+  {icon:'🏖️',title:'Beach Vacation',tag:'BEGINNER',xp:'+50 XP'},
+  {icon:'🍽️',title:'Restaurant Night',tag:'INTERMEDIATE',xp:'+75 XP'},
+  {icon:'🚂',title:'Train Journey',tag:'ADVANCED',xp:'+100 XP'},
+  {icon:'🏙️',title:'City Explorer',tag:'EXPERT',xp:'+150 XP'},
+];
+
+const DIFFICULTIES = ['BEGINNER','INTERMEDIATE','ADVANCED','EXPERT','LEGEND'];
+
+const WORLD_ZONES = [
+  {icon:'🏖️',name:'BEACH'},
+  {icon:'🏙️',name:'CITY'},
+  {icon:'🌲',name:'FOREST'},
+  {icon:'🏔️',name:'MOUNTAIN',locked:true},
+  {icon:'🚀',name:'SPACE',locked:true},
+  {icon:'🌋',name:'VOLCANO',locked:true},
+];
+
+const BADGES = [
+  {icon:'🎤',name:'SPEAKER',earned:false},
+  {icon:'📖',name:'READER', earned:false},
+  {icon:'🔥',name:'STREAK',  earned:false},
+  {icon:'⚡',name:'SPEED',   earned:false},
+  {icon:'🏆',name:'CHAMP',   earned:false},
+  {icon:'🌟',name:'STAR',    earned:false},
+  {icon:'💎',name:'DIAMOND', earned:false},
+  {icon:'🧠',name:'GENIUS',  earned:false},
+];
+
+const LEADERBOARD = [
+  {rank:'🥇',av:'🦁',name:'APEX_LEO',     xp:'48,200 XP'},
+  {rank:'🥈',av:'🐺',name:'WOLF_BYTE',    xp:'41,500 XP'},
+  {rank:'🥉',av:'🦅',name:'EAGLE_Z',      xp:'38,900 XP'},
+  {rank:'4', av:'🐯',name:'TIGER_LANG',   xp:'33,100 XP'},
+  {rank:'5', av:'🧑‍🚀',name:'YOU',         xp:'— XP',me:true},
+];
+
+// ═══ STATE ═══
+let state = {
+  lang: 'en',
+  langName: 'English',
+  langFlag: '🇬🇧',
+  xp: 0,
+  coins: 0,
+  streak: 0,
+  level: 1,
+  wordIndex: 0,
+  wordsSpoken: 0,
+  lessonsDone: 0,
+  accuracyTotal: 0,
+  accuracyCount: 0,
+  dailyClaimed: false,
+  challengeDone: 0,
+  badges: [...BADGES],
+  activeDiff: 0,
+  activeChar: 0,
+  micState: 'idle', // idle | listening | processing
+  quizActive: false,
+  quizIndex: 0,
+  quizScore: 0,
+  quizWords: [],
+  cardFlipped: false,
+  chatHistory: [],
+};
+
+// ═══ UTILS ═══
+function rand(min, max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function clamp(v,min,max){ return Math.max(min,Math.min(max,v)); }
+
+function showToast(msg, color='var(--a1)'){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.color = color;
+  t.style.borderColor = color;
+  t.classList.add('show');
+  clearTimeout(t._to);
+  t._to = setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+function showAchievement(icon, title, desc){
+  const p = document.getElementById('achievementPopup');
+  document.getElementById('achIcon').textContent = icon;
+  document.getElementById('achTitle').textContent = title;
+  document.getElementById('achDesc').textContent = desc;
+  p.classList.add('show');
+  setTimeout(()=>p.classList.remove('show'), 3500);
+}
+
+function spawnConfetti(){
+  const burst = document.getElementById('confettiBurst');
+  burst.innerHTML = '';
+  const colors = ['#4FC3F7','#9C64F8','#F59E0B','#34D399','#F87171','#E879F9'];
+  for(let i=0;i<24;i++){
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    const angle = (i/24)*360;
+    const dist = rand(80,180);
+    el.style.cssText = `
+      background:${colors[i%colors.length]};
+      --dx:${Math.cos(angle*Math.PI/180)*dist}px;
+      --dy:${Math.sin(angle*Math.PI/180)*dist}px;
+      animation-delay:${rand(0,200)}ms;
+    `;
+    burst.appendChild(el);
+  }
+  setTimeout(()=>burst.innerHTML='', 1100);
+}
+
+function gainXP(amount){
+  state.xp += amount;
+  const xpPerLevel = 500;
+  state.level = Math.floor(state.xp / xpPerLevel) + 1;
+  updateHUD();
+  showToast(`+${amount} XP ⚡`, 'var(--a1)');
+}
+
+function gainCoins(amount){
+  state.coins += amount;
+  updateHUD();
+}
+
+// ═══ NAVIGATION ═══
+function goSplash(){
+  document.getElementById('splash').classList.add('active');
+  document.getElementById('mainApp').classList.remove('active');
+  state.micState = 'idle';
+}
+
+function startApp(langCode){
+  const lang = LANGUAGES.find(l=>l.code===langCode);
+  state.lang = langCode;
+  state.langName = lang.native;
+  state.langFlag = lang.flag;
+  state.wordIndex = 0;
+  state.cardFlipped = false;
+  state.chatHistory = [];
+
+  document.getElementById('splash').classList.remove('active');
+  document.getElementById('mainApp').classList.add('active');
+
+  initApp();
+  switchTab('home');
+}
+
+let activeTab = 'home';
+
+function switchTab(tab){
+  // Remove active from all panes
+  document.querySelectorAll('.tab-pane').forEach(p=>{
+    p.classList.remove('active-tab');
+    p.style.display='none';
+  });
+
+  // Show correct pane
+  const paneMap = {home:'tabHome',speak:'tabSpeak',vocab:'tabVocab',chat:'tabChat',games:'tabGames',profile:'tabProfile'};
+  const pane = document.getElementById(paneMap[tab]);
+  if(pane){
+    pane.classList.add('active-tab');
+    if(tab==='chat'){
+      pane.style.display='flex';
+    } else {
+      pane.style.display='block';
+    }
+  }
+
+  // Update nav
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    n.classList.toggle('active', n.dataset.tab===tab);
+  });
+  activeTab = tab;
+
+  // Tab-specific init
+  if(tab==='speak') renderSpeakWord();
+  if(tab==='vocab') renderVocabWord();
+  if(tab==='chat' && state.chatHistory.length===0) initChat();
+  if(tab==='profile') renderProfile();
+}
+
+// ═══ INIT ═══
+function initApp(){
+  buildNav();
+  buildLangGrid();
+  buildLevelMap();
+  buildWorldGrid();
+  buildGamesGrid();
+  buildLeaderboard();
+  buildStories();
+  buildDiffTabs();
+  buildBadges();
+  buildCharStrip();
+  buildVocabList();
+  buildLangProgList();
+  updateHUD();
+  updateWordOfDay();
+  updateLessonProgress();
+  updateChallenge();
+  renderSpeakWord();
+  renderVocabWord();
+  buildWaveform();
+}
+
+function buildNav(){
+  const tabs = [
+    {tab:'home',   icon:'🏠', label:'HOME'},
+    {tab:'speak',  icon:'🎤', label:'SPEAK'},
+    {tab:'vocab',  icon:'📖', label:'VOCAB'},
+    {tab:'chat',   icon:'💬', label:'CHAT'},
+    {tab:'games',  icon:'🎮', label:'GAMES'},
+    {tab:'profile',icon:'👤', label:'PROFILE'},
+  ];
+  const nav = document.getElementById('bottomNav');
+  nav.innerHTML = tabs.map(t=>`
+    <button class="nav-item ${t.tab==='home'?'active':''}" data-tab="${t.tab}" onclick="switchTab('${t.tab}')">
+      <div class="nav-dot"></div>
+      <span class="nav-icon">${t.icon}</span>
+      ${t.label}
+    </button>
+  `).join('');
+}
+
+function buildLangGrid(){
+  const grid = document.getElementById('langGrid');
+  grid.innerHTML = LANGUAGES.map((l,i)=>`
+    <div class="lang-btn" style="animation-delay:${i*80}ms" onclick="startApp('${l.code}')">
+      <span class="lang-flag">${l.flag}</span>
+      <span class="lang-native">${l.native}</span>
+      <span class="lang-name">${l.name}</span>
+    </div>
+  `).join('');
+}
+
+function buildLevelMap(){
+  const scroll = document.getElementById('levelMapScroll');
+  const icons = ['🌱','🔵','⭐','💜','🔥','💎','🌙','🚀','⚡','🏆'];
+  scroll.innerHTML = Array.from({length:20},(_,i)=>{
+    const status = i < state.level-1 ? 'done' : i===state.level-1 ? 'current' : 'locked';
+    return `
+      <div class="lm-node ${status}" onclick="levelClick(${i+1})">
+        <div class="lm-circle">${status==='done'?'✓':icons[i%10]}</div>
+        <div class="lm-label">LVL ${i+1}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function levelClick(lv){
+  if(lv <= state.level){
+    showToast(`Level ${lv} unlocked! ⭐`);
+    switchTab('speak');
+  } else {
+    showToast(`Reach Level ${lv} first! 🔒`, 'var(--a5)');
+  }
+}
+
+function buildWorldGrid(){
+  const grid = document.getElementById('worldGrid');
+  grid.innerHTML = WORLD_ZONES.map(z=>`
+    <div class="world-card ${z.locked?'locked':''}" onclick="${z.locked?'showToast(\"Unlock at higher level! 🔒\",\"var(--a5)\")':'switchTab(\"speak\")'}" >
+      <span class="wc-icon">${z.icon}</span>
+      <div class="wc-name">${z.name}</div>
+      ${z.locked?'<div class="wc-lock">🔒</div>':''}
+    </div>
+  `).join('');
+}
+
+function buildGamesGrid(){
+  const grid = document.getElementById('gamesGrid');
+  grid.innerHTML = GAMES.map(g=>`
+    <div class="game-card" onclick="playGame('${g.name}')">
+      <span class="gc-icon">${g.icon}</span>
+      <div class="gc-name">${g.name}</div>
+      <span class="gc-xp">${g.xp}</span>
+    </div>
+  `).join('');
+}
+
+function playGame(name){
+  const xpMap={'Speed Match':25,'Word Sniper':30,'Anagram':20,'Fill Blank':35};
+  const xp = xpMap[name]||20;
+  gainXP(xp); gainCoins(xp/5|0);
+  state.lessonsDone++;
+  spawnConfetti();
+  showToast(`🎮 ${name} complete!`);
+  updateLessonProgress();
+  checkBadges();
+}
+
+function buildLeaderboard(){
+  const list = document.getElementById('leaderList');
+  list.innerHTML = LEADERBOARD.map(l=>`
+    <div class="leader-item ${l.me?'me':''}">
+      <div class="li-rank">${l.rank}</div>
+      <div class="li-av">${l.av}</div>
+      <div class="li-name">${l.name}${l.me?' (YOU)':''}</div>
+      <div class="li-xp">${l.me?state.xp.toLocaleString()+' XP':l.xp}</div>
+    </div>
+  `).join('');
+}
+
+function buildStories(){
+  const list = document.getElementById('storyList');
+  list.innerHTML = STORIES.map(s=>`
+    <div class="story-item" onclick="startStory('${s.title}','${s.xp}')">
+      <div class="si-icon">${s.icon}</div>
+      <div>
+        <div class="si-title">${s.title}</div>
+        <span class="si-tag">${s.tag}</span>
+      </div>
+      <div class="si-xp">${s.xp}</div>
+    </div>
+  `).join('');
+}
+
+function startStory(title, xpStr){
+  const xp = parseInt(xpStr.replace(/\D/g,''));
+  gainXP(xp); gainCoins(xp/5|0);
+  state.lessonsDone++;
+  spawnConfetti();
+  showToast(`📖 "${title}" complete!`);
+  updateLessonProgress();
+  checkBadges();
+}
+
+function buildDiffTabs(){
+  const tabs = document.getElementById('diffTabs');
+  tabs.innerHTML = DIFFICULTIES.map((d,i)=>`
+    <div class="diff-tab ${i===state.activeDiff?'active':''}" onclick="setDiff(${i})">${d}</div>
+  `).join('');
+}
+
+function setDiff(i){
+  state.activeDiff = i;
+  buildDiffTabs();
+  showToast(`${DIFFICULTIES[i]} mode activated!`);
+}
+
+function buildBadges(){
+  const grid = document.getElementById('badgesGrid');
+  grid.innerHTML = state.badges.map(b=>`
+    <div class="badge-card ${b.earned?'earned':''}">
+      <span class="badge-icon">${b.icon}</span>
+      <div class="badge-name">${b.name}</div>
+    </div>
+  `).join('');
+}
+
+function checkBadges(){
+  let newBadge = false;
+  if(state.wordsSpoken>=1 && !state.badges[0].earned){
+    state.badges[0].earned=true; newBadge=true;
+    showAchievement('🎤','First Speaker!','You pronounced your first word!');
+  }
+  if(state.lessonsDone>=1 && !state.badges[1].earned){
+    state.badges[1].earned=true; newBadge=true;
+    showAchievement('📖','Bookworm!','You completed your first lesson!');
+  }
+  if(state.streak>=3 && !state.badges[2].earned){
+    state.badges[2].earned=true; newBadge=true;
+    showAchievement('🔥','On Fire!','3 day streak achieved!');
+  }
+  if(state.wordsSpoken>=5 && !state.badges[3].earned){
+    state.badges[3].earned=true; newBadge=true;
+    showAchievement('⚡','Speed Demon!','You spoke 5 words!');
+  }
+  if(state.lessonsDone>=5 && !state.badges[4].earned){
+    state.badges[4].earned=true; newBadge=true;
+    showAchievement('🏆','Champion!','5 lessons completed!');
+  }
+  if(newBadge) buildBadges();
+}
+
+function buildCharStrip(){
+  const strip = document.getElementById('charStrip');
+  strip.innerHTML = CHARACTERS.map((c,i)=>`
+    <div class="char-pill ${i===state.activeChar?'active':''}" onclick="selectChar(${i})">
+      <div class="char-av">${c.av}</div>
+      <div class="char-nm">${c.nm}</div>
+      <div class="char-role">${c.role}</div>
+    </div>
+  `).join('');
+}
+
+function selectChar(i){
+  state.activeChar = i;
+  state.chatHistory = [];
+  buildCharStrip();
+  initChat();
+}
+
+function buildVocabList(){
+  const list = document.getElementById('vocabList');
+  const words = WORDS_BY_LANG[state.lang]||WORDS_BY_LANG.en;
+  list.innerHTML = words.map((w,i)=>`
+    <div class="vocab-item" onclick="jumpToWord(${i})">
+      <div class="vi-emoji">${w.emoji}</div>
+      <div class="vi-info">
+        <div class="vi-word">${w.word}</div>
+        <div class="vi-phone">${w.phone}</div>
+        <div class="vi-trans">${w.trans}</div>
+      </div>
+      <div class="vi-speak" onclick="event.stopPropagation();speakWord('${w.word}')">🔊</div>
+    </div>
+  `).join('');
+}
+
+function buildLangProgList(){
+  const list = document.getElementById('langProgList');
+  const pct = clamp(Math.floor((state.xp/500)*100),0,100);
+  list.innerHTML = `
+    <div class="lp-row">
+      <div class="lp-flag">${state.langFlag}</div>
+      <div class="lp-info">
+        <div class="lp-name">${state.langName}</div>
+        <div class="lp-bar"><div class="lp-fill" style="width:${pct}%;background:var(--a1)"></div></div>
+      </div>
+      <div class="lp-pct">${pct}%</div>
+    </div>
+  `;
+}
+
+function buildWaveform(){
+  const container = document.getElementById('waveContainer');
+  container.innerHTML = '';
+  for(let i=0;i<24;i++){
+    const bar = document.createElement('div');
+    bar.className = 'wave-bar';
+    bar.style.animationDelay = `${i*0.05}s`;
+    bar.style.animationDuration = `${0.6+Math.random()*0.6}s`;
+    container.appendChild(bar);
+  }
+}
+
+// ═══ HUD ═══
+function updateHUD(){
+  const pct = clamp(((state.xp % 500)/500)*100, 0, 100);
+  document.getElementById('xpBar').style.width = pct+'%';
+  document.getElementById('hStreak').textContent = state.streak;
+  document.getElementById('hXP').textContent = state.xp;
+  document.getElementById('hCoins').textContent = state.coins;
+
+  document.getElementById('streakNum').textContent = `${state.streak} Day Streak!`;
+  document.getElementById('streakSub').textContent = state.streak>0?'KEEP IT GOING!':'START YOUR JOURNEY';
+  document.getElementById('streakFire').textContent = state.streak>=7?'🔥🔥':state.streak>=3?'🔥':'💧';
+  document.getElementById('xpChip').textContent = `⚡ ${state.xp} XP`;
+  document.getElementById('coinChip').textContent = `🪙 ${state.coins} Coins`;
+  document.getElementById('levelChip').textContent = `🏆 Level ${state.level}`;
+  document.getElementById('hLangBtn').textContent = `${state.langFlag} Lang`;
+
+  // Profile
+  document.getElementById('profXP').textContent = `⚡ ${state.xp} XP`;
+  document.getElementById('profCoins').textContent = `🪙 ${state.coins}`;
+  document.getElementById('profStreak').textContent = `🔥 ${state.streak} days`;
+  document.getElementById('profLvBadge').textContent = `Lv ${state.level}`;
+  document.getElementById('profLangLabel').textContent = `Learning ${state.langName}`;
+  document.getElementById('statLevel').textContent = state.level;
+  document.getElementById('statWords').textContent = state.wordsSpoken;
+  document.getElementById('statLessons').textContent = state.lessonsDone;
+  document.getElementById('statAccuracy').textContent = state.accuracyCount?Math.round(state.accuracyTotal/state.accuracyCount)+'%':'0%';
+
+  buildLangProgList();
+  buildLevelMap();
+  buildLeaderboard();
+}
+
+function updateWordOfDay(){
+  const words = WORDS_BY_LANG[state.lang]||WORDS_BY_LANG.en;
+  const wod = words[new Date().getDay() % words.length];
+  document.getElementById('wodEmoji').textContent = wod.emoji;
+  document.getElementById('wodWord').textContent = wod.word;
+  document.getElementById('wodPhone').textContent = wod.phone;
+  document.getElementById('wodTrans').textContent = wod.trans;
+}
+
+function updateLessonProgress(){
+  const spPct = clamp(Math.floor((state.wordsSpoken/10)*100),0,100);
+  const vocPct = clamp(Math.floor((state.wordsSpoken/10)*100),0,100);
+  const grPct  = clamp(Math.floor((state.lessonsDone/5)*100),0,100);
+  const chPct  = clamp(Math.floor((state.chatHistory.filter(m=>m.role==='user').length/10)*100),0,100);
+
+  document.getElementById('speakProg').style.width  = spPct+'%';
+  document.getElementById('speakPct').textContent   = spPct+'% complete';
+  document.getElementById('vocabProg').style.width  = vocPct+'%';
+  document.getElementById('vocabPct').textContent   = vocPct+'% complete';
+  document.getElementById('grammarProg').style.width= grPct+'%';
+  document.getElementById('grammarPct').textContent = grPct+'% complete';
+  document.getElementById('chatProg').style.width   = chPct+'%';
+  document.getElementById('chatPct').textContent    = chPct+'% complete';
+}
+
+function updateChallenge(){
+  const pct = clamp((state.challengeDone/10)*100,0,100);
+  document.getElementById('challengeBar').style.width = pct+'%';
+  document.getElementById('challengeCount').textContent = `${Math.min(state.challengeDone,10)}/10`;
+}
+
+function renderProfile(){
+  updateHUD();
+  buildBadges();
+}
+
+// ═══ DAILY REWARD ═══
+function claimDailyReward(){
+  if(state.dailyClaimed){
+    showToast('Already claimed today! ⏰', 'var(--a5)'); return;
+  }
+  state.dailyClaimed = true;
+  state.streak++;
+  gainXP(50);
+  gainCoins(30);
+  spawnConfetti();
+  showAchievement('🎁','Daily Reward!','Come back tomorrow for more!');
+  document.getElementById('drClaimBtn').textContent = '✓ CLAIMED';
+  document.getElementById('drClaimBtn').style.background = 'var(--a4)';
+  document.getElementById('drTitle').textContent = 'Reward Claimed!';
+  document.getElementById('drTag').textContent = 'See you tomorrow!';
+  updateHUD();
+  checkBadges();
+}
+
+// ═══ SPEAK TAB ═══
+function getWords(){ return WORDS_BY_LANG[state.lang]||WORDS_BY_LANG.en; }
+
+function renderSpeakWord(){
+  const words = getWords();
+  const w = words[state.wordIndex];
+  document.getElementById('wcEmoji').textContent = w.emoji;
+  document.getElementById('wcWord').textContent = w.word;
+  document.getElementById('wcPhone').textContent = w.phone;
+  document.getElementById('wcTrans').textContent = w.trans;
+  document.getElementById('wcLevelTag').textContent = `LVL ${w.level}`;
+  document.getElementById('wordCounter').textContent = `${state.wordIndex+1} / ${words.length}`;
+  document.getElementById('speakLevelBadge').textContent = `LEVEL ${w.level}`;
+
+  // hide score card
+  document.getElementById('scoreCard').style.display='none';
+  document.getElementById('waveContainer').style.visibility='hidden';
+  resetMicBtn();
+}
+
+function renderVocabWord(){
+  const words = getWords();
+  const w = words[state.wordIndex];
+  document.getElementById('fcEmoji').textContent = w.emoji;
+  document.getElementById('fcWord').textContent = w.word;
+  document.getElementById('fcPhone').textContent = w.phone;
+  document.getElementById('fcTrans').textContent = w.trans;
+  document.getElementById('vocabCounter').textContent = `${state.wordIndex+1} / ${words.length}`;
+
+  // reset flip
+  state.cardFlipped = false;
+  document.getElementById('flashCard3d').classList.remove('flipped');
+}
+
+function prevWord(){
+  const words = getWords();
+  state.wordIndex = (state.wordIndex - 1 + words.length) % words.length;
+  state.cardFlipped = false;
+  renderSpeakWord();
+  renderVocabWord();
+}
+
+function nextWordForce(){
+  const words = getWords();
+  state.wordIndex = (state.wordIndex + 1) % words.length;
+  state.cardFlipped = false;
+  renderSpeakWord();
+  renderVocabWord();
+}
+
+function jumpToWord(i){
+  state.wordIndex = i;
+  state.cardFlipped = false;
+  renderSpeakWord();
+  renderVocabWord();
+  switchTab('speak');
+}
+
+function flipCard(){
+  state.cardFlipped = !state.cardFlipped;
+  document.getElementById('flashCard3d').classList.toggle('flipped', state.cardFlipped);
+}
+
+function speakWord(word){
+  if('speechSynthesis' in window){
+    const utt = new SpeechSynthesisUtterance(word);
+    utt.rate = 0.85;
+    speechSynthesis.speak(utt);
+    showToast(`🔊 ${word}`);
+  } else {
+    showToast('🔊 Playing audio...');
+  }
+}
+
+// ═══ MIC / PRONUNCIATION ═══
+let micTimer = null;
+
+function resetMicBtn(){
+  const btn = document.getElementById('micBtn');
+  btn.className='mic-btn idle';
+  btn.textContent='🎙️';
+  document.getElementById('micHint').textContent='TAP MICROPHONE TO SPEAK';
+  state.micState='idle';
+  clearTimeout(micTimer);
+}
+
+function toggleMic(){
+  if(state.micState==='idle') startListening();
+  else if(state.micState==='listening') stopListening();
+}
+
+function startListening(){
+  state.micState='listening';
+  const btn = document.getElementById('micBtn');
+  btn.className='mic-btn listening';
+  btn.textContent='⏹️';
+  document.getElementById('micHint').textContent='LISTENING... TAP TO STOP';
+  document.getElementById('waveContainer').style.visibility='visible';
+  document.getElementById('scoreCard').style.display='none';
+
+  // Try real Web Speech API
+  if('SpeechRecognition' in window || 'webkitSpeechRecognition' in window){
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const recognition = new SR();
+    const langMap = {en:'en-US',es:'es-ES',fr:'fr-FR',ja:'ja-JP',de:'de-DE',ar:'ar-SA',zh:'zh-CN'};
+    recognition.lang = langMap[state.lang]||'en-US';
+    recognition.interimResults = false;
+    recognition.onresult = (e)=>{
+      const spoken = e.results[0][0].transcript.toLowerCase().trim();
+      const target = document.getElementById('wcWord').textContent.toLowerCase().trim();
+      processRecognition(spoken, target);
+    };
+    recognition.onerror = ()=>{
+      // fallback to simulation
+      simulatePronunciation();
+    };
+    recognition.onend = ()=>{
+      if(state.micState==='listening') simulatePronunciation();
+    };
+    recognition.start();
+    // store ref for stopping
+    window._activeRecognition = recognition;
+    micTimer = setTimeout(()=>{
+      recognition.stop();
+    }, 5000);
+  } else {
+    // No speech API — simulate after 2s
+    micTimer = setTimeout(simulatePronunciation, 2000);
+  }
+}
+
+function stopListening(){
+  clearTimeout(micTimer);
+  if(window._activeRecognition){
+    try{ window._activeRecognition.stop(); }catch(e){}
+    window._activeRecognition = null;
+  }
+  simulatePronunciation();
+}
+
+function processRecognition(spoken, target){
+  // Simple similarity score
+  let score = 0;
+  if(spoken === target){
+    score = rand(92, 100);
+  } else if(spoken.includes(target) || target.includes(spoken)){
+    score = rand(72, 91);
+  } else {
+    // Character overlap
+    const overlap = [...target].filter(c=>spoken.includes(c)).length;
+    score = Math.round((overlap/target.length)*60) + rand(0,20);
+  }
+  score = clamp(score, 20, 100);
+  finishRecognition(score);
+}
+
+function simulatePronunciation(){
+  // Simulate a score — gets better as user practices
+  const base = 55 + clamp(state.wordsSpoken*3, 0, 35);
+  const score = clamp(base + rand(-15, 15), 30, 100);
+  finishRecognition(score);
+}
+
+function finishRecognition(score){
+  state.micState = 'processing';
+  const btn = document.getElementById('micBtn');
+  btn.className='mic-btn processing';
+  btn.textContent='⚙️';
+  document.getElementById('micHint').textContent='ANALYZING...';
+
+  setTimeout(()=>{
+    showScore(score);
+  }, 1000);
+}
+
+function showScore(score){
+  resetMicBtn();
+  document.getElementById('waveContainer').style.visibility='hidden';
+
+  state.wordsSpoken++;
+  state.challengeDone++;
+  state.lessonsDone++;
+  state.accuracyTotal += score;
+  state.accuracyCount++;
+
+  const xpGain = Math.floor(score/10)*3 + 5;
+  const coinsGain = Math.floor(score/20);
+  gainXP(xpGain);
+  gainCoins(coinsGain);
+
+  // Accent/clarity/pace
+  const accent  = ['Native','Near-Native','Good','Accent'][score>=90?0:score>=75?1:score>=55?2:3];
+  const clarity = score>=85?'Perfect':score>=65?'Clear':score>=45?'Fair':'Unclear';
+  const pace    = ['Perfect','Fast','Slow','Very Fast'][rand(0,3)];
+
+  const scoreCard = document.getElementById('scoreCard');
+  scoreCard.style.display='block';
+
+  const num = document.getElementById('scoreNum');
+  const bar = document.getElementById('scoreBar');
+  const ring = document.getElementById('accRingFill');
+  const msg = document.getElementById('scoreMsg');
+
+  num.textContent = score;
+  document.getElementById('sdAccent').textContent = accent;
+  document.getElementById('sdClarity').textContent = clarity;
+  document.getElementById('sdPace').textContent = pace;
+
+  // Color
+  const col = score>=85?'var(--a4)':score>=65?'var(--a1)':score>=45?'var(--a3)':'var(--a5)';
+  bar.style.background = col;
+  bar.style.width = score+'%';
+  ring.style.stroke = col;
+  const circumference = 2*Math.PI*42;
+  ring.style.strokeDasharray = `${(score/100)*circumference} ${circumference}`;
+  msg.textContent = score>=90?'🌟 Perfect pronunciation!':score>=75?'⚡ Great job!':score>=55?'👍 Keep practicing!':'💪 Try again!';
+  msg.style.color = col;
+
+  // Confetti for high score
+  if(score>=85) spawnConfetti();
+
+  // Counter-animate score
+  let cur=0;
+  const interval = setInterval(()=>{
+    cur = Math.min(cur+Math.ceil(score/20), score);
+    num.textContent = cur;
+    if(cur>=score) clearInterval(interval);
+  }, 50);
+
+  updateChallenge();
+  updateLessonProgress();
+  updateHUD();
+  checkBadges();
+
+  if(state.challengeDone===10) showAchievement('⚔️','Daily Challenge Done!','You spoke 10 words today!');
+  if(state.wordsSpoken===1) showAchievement('🎤','First Word!','You spoke your first word in '+state.langName+'!');
+}
+
+// ═══ QUIZ ═══
+function openQuiz(){
+  const words = getWords();
+  // Shuffle and pick 10
+  state.quizWords = [...words].sort(()=>Math.random()-.5).slice(0,Math.min(10,words.length));
+  state.quizIndex = 0;
+  state.quizScore = 0;
+  document.getElementById('quizOverlay').classList.add('open');
+  loadQuizQuestion();
+}
+
+function closeQuiz(){
+  document.getElementById('quizOverlay').classList.remove('open');
+}
+
+function loadQuizQuestion(){
+  const q = state.quizWords[state.quizIndex];
+  if(!q){ finishQuiz(); return; }
+
+  document.getElementById('qMeta').textContent = `Question ${state.quizIndex+1} / ${state.quizWords.length}`;
+  document.getElementById('qScore').textContent = state.quizScore;
+  document.getElementById('qProgFill').style.width = ((state.quizIndex/state.quizWords.length)*100)+'%';
+  document.getElementById('qEmoji').textContent = q.emoji;
+  document.getElementById('qText').textContent = `What does "${q.word}" mean?`;
+
+  // Build options: correct + 3 random wrong
+  const words = getWords();
+  const wrongs = words.filter(w=>w.word!==q.word).sort(()=>Math.random()-.5).slice(0,3);
+  const opts = [...wrongs,q].sort(()=>Math.random()-.5);
+
+  const optsEl = document.getElementById('qOpts');
+  optsEl.innerHTML = opts.map(o=>`
+    <button class="quiz-opt" onclick="answerQuiz(this,'${o.trans}','${q.trans}')">${o.trans}</button>
+  `).join('');
+}
+
+function answerQuiz(btn, chosen, correct){
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+  if(chosen===correct){
+    btn.classList.add('correct');
+    state.quizScore+=10;
+    gainXP(10);
+    gainCoins(2);
+    showToast('✅ Correct! +10 XP');
+  } else {
+    btn.classList.add('wrong');
+    // highlight correct
+    document.querySelectorAll('.quiz-opt').forEach(b=>{
+      if(b.textContent.trim()===correct) b.classList.add('correct');
+    });
+    showToast('❌ Wrong!', 'var(--a5)');
+  }
+  state.quizIndex++;
+  setTimeout(loadQuizQuestion, 1200);
+}
+
+function finishQuiz(){
+  closeQuiz();
+  state.lessonsDone++;
+  spawnConfetti();
+  showAchievement('🧠','Quiz Complete!',`You scored ${state.quizScore} points!`);
+  updateLessonProgress();
+  updateHUD();
+  checkBadges();
+}
+
+// ═══ CHAT TAB ═══
+function initChat(){
+  const char = CHARACTERS[state.activeChar];
+  const words = getWords();
+  const sample = words.slice(0,3).map(w=>w.word).join(', ');
+  state.chatHistory = [];
+  const greeting = getAIGreeting(char, sample);
+  addBubble('ai', greeting, char.av);
+  scrollChat();
+}
+
+function getAIGreeting(char, sample){
+  const greetings = {
+    0: `Hello! I'm Nova, your language teacher! 👩‍🏫 Today let's practice ${state.langName}. Try saying: ${sample}!`,
+    1: `Greetings. I'm ARIA — AI language assistant. Ready to analyze your ${state.langName} proficiency. Begin when ready.`,
+    2: `Ah, a new student! I'm Lex, keeper of grammatical wisdom. Let us explore the depths of ${state.langName} together! 🧙‍♂️`,
+    3: `Heyyy! Kira here! 🦊 Let's vibe in ${state.langName}! No stress, just fun. What's up?`,
+    4: `Good day. I'm Max. We'll focus on professional ${state.langName} today. Your communication skills will improve significantly.`,
+  };
+  return greetings[state.activeChar] || greetings[0];
+}
+
+function addBubble(role, text, av){
+  const win = document.getElementById('chatWin');
+  const row = document.createElement('div');
+  row.className = `bubble-row ${role}`;
+  row.innerHTML = `
+    <div class="bav">${av||'🤖'}</div>
+    <div class="bubble">${text}</div>
+  `;
+  win.appendChild(row);
+  state.chatHistory.push({role,text});
+  scrollChat();
+}
+
+function addTyping(){
+  const win = document.getElementById('chatWin');
+  const row = document.createElement('div');
+  row.className = 'bubble-row ai';
+  row.id = 'typingRow';
+  const char = CHARACTERS[state.activeChar];
+  row.innerHTML = `
+    <div class="bav">${char.av}</div>
+    <div class="bubble"><div class="typing-dots"><span></span><span></span><span></span></div></div>
+  `;
+  win.appendChild(row);
+  scrollChat();
+}
+
+function removeTyping(){
+  const el = document.getElementById('typingRow');
+  if(el) el.remove();
+}
+
+function scrollChat(){
+  const win = document.getElementById('chatWin');
+  setTimeout(()=>win.scrollTop=win.scrollHeight, 100);
+}
+
+function sendMsg(){
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if(!text) return;
+  input.value = '';
+
+  addBubble('user', text, '🧑‍🚀');
+  state.lessonsDone++;
+  gainXP(5);
+  updateLessonProgress();
+  updateHUD();
+  checkBadges();
+
+  addTyping();
+  setTimeout(()=>{
+    removeTyping();
+    const reply = generateAIReply(text);
+    const char = CHARACTERS[state.activeChar];
+    addBubble('ai', reply, char.av);
+  }, 1000+rand(200,800));
+}
+
+function generateAIReply(msg){
+  const char = CHARACTERS[state.activeChar];
+  const words = getWords();
+  const randomWord = words[rand(0,words.length-1)];
+  const m = msg.toLowerCase();
+
+  // Keyword responses
+  if(m.includes('hello')||m.includes('hi')||m.includes('hey')){
+    const hellos = [`Hello there! How can I help you with ${state.langName}?`,`Hey! Great to chat! Let's practice ${state.langName} together!`,`Hi! Ready to learn? Try saying "${randomWord.word}" — it means "${randomWord.trans}"!`];
+    return hellos[rand(0,hellos.length-1)];
+  }
+  if(m.includes('help')){
+    return `Of course! Here's a tip: "${randomWord.word}" means "${randomWord.trans}" in ${state.langName}. Practice pronunciation by tapping the 🎤 tab!`;
+  }
+  if(m.includes('word')||m.includes('learn')||m.includes('teach')){
+    return `Great choice! Today's word: "${randomWord.word}" ${randomWord.emoji}\nPronounce it as: ${randomWord.phone}\nIt means: ${randomWord.trans}`;
+  }
+  if(m.includes('good')||m.includes('great')||m.includes('nice')){
+    const praise = {
+      0:'Wonderful! Keep up that positive energy! 👩‍🏫✨',
+      1:'Positive sentiment detected. Excellent learning attitude.',
+      2:'Indeed, great minds think alike! Onward with our studies! 🧙‍♂️',
+      3:'Yesss! Loving the vibe! 🦊🔥',
+      4:'Excellent mindset. Consistency will yield professional results.',
+    };
+    return praise[state.activeChar]||praise[0];
+  }
+  if(m.includes('practice')||m.includes('speak')){
+    return `For speaking practice, try the 🎤 Speak tab! There you can speak words and get AI pronunciation feedback. Try saying "${randomWord.word}"!`;
+  }
+
+  // Generic context-aware replies
+  const replies = [
+    `Interesting! In ${state.langName}, we'd say "${randomWord.word}" which means "${randomWord.trans}". Try practicing it! ${randomWord.emoji}`,
+    `That's great! Let me teach you a word: "${randomWord.word}" (${randomWord.phone}) = "${randomWord.trans}"`,
+    `I understand! Your ${state.langName} journey is going well. The word "${randomWord.word}" might be useful here — it means "${randomWord.trans}"!`,
+    `Excellent point! Keep practicing "${randomWord.word}" daily. You're making great progress! 🌟`,
+    `${char.personality==='fun and casual'?'Haha that\'s awesome! 😄':'Very good question.'} Focus on mastering "${randomWord.word}" next!`,
+  ];
+  return replies[rand(0,replies.length-1)];
+}
+
+// ═══ MYSTERY BOX ═══
+function showMysteryBox(){
+  document.getElementById('mysteryBoxOverlay').classList.add('open');
+}
+
+function openMysteryBox(){
+  const rewards = [
+    {msg:'🌟 50 XP Bonus!', xp:50, coins:0},
+    {msg:'🪙 100 Coins!', xp:0, coins:100},
+    {msg:'⚡ 75 XP + 50 Coins!', xp:75, coins:50},
+    {msg:'💎 Level Up Boost!', xp:200, coins:0},
+  ];
+  const r = rewards[rand(0,rewards.length-1)];
+  document.getElementById('mysteryBoxIcon').textContent = '🎊';
+  document.getElementById('mysteryBoxDesc').textContent = r.msg;
+  if(r.xp) gainXP(r.xp);
+  if(r.coins) gainCoins(r.coins);
+  spawnConfetti();
+  setTimeout(closeMysteryBox, 2000);
+}
+
+function closeMysteryBox(){
+  document.getElementById('mysteryBoxOverlay').classList.remove('open');
+}
+
+// ═══ START ═══
+buildLangGrid();
+
+// Auto-start with English for demo (user can change)
+// Show splash for language selection
+</script>
+</body>
+</html>
